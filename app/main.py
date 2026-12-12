@@ -1,7 +1,7 @@
 """Local, manually stepped synthetic jobs. No worker or external provider."""
+import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
-import sqlite3
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Response
