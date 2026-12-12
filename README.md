@@ -1,6 +1,6 @@
 # TrainerBot
 
-TrainerBot is a **minimal local FastAPI service scaffold** for an AI/ML engineering organization. The current implementation intentionally provides a deterministic health endpoint only. It does not train models, orchestrate agents, download datasets, or use cloud credentials; those capabilities remain future work and should be introduced with reproducible data, compute, and safety controls.
+TrainerBot runs a local synthetic job lifecycle. It stores progress in SQLite and calculates a sum of squares one step at a time. It does not train models, contact providers, launch subprocesses or accept external data.
 
 ## Local quick start
 
@@ -21,6 +21,18 @@ curl http://127.0.0.1:8000/health
 # {"status":"ok","role":"chief-ai-scientist"}
 ```
 
+## Try a synthetic job
+
+Use the interactive API docs at /docs with the server bound to loopback. The service has no authentication. Keep it local and use synthetic inputs only.
+
+1. POST /jobs with `{"steps":2}`. Save the returned ID. State starts at queued.
+2. POST /jobs/{id}/step with `{"completed":0}`. State becomes running. No background compute occurs.
+3. Stop and restart the local service in the same directory. GET /jobs/{id} will return completed equal to 1.
+4. POST /jobs/{id}/step with `{"completed":1}`. The final result is 5 (1 squared plus 2 squared).
+5. To simulate failure, create another job with `{"steps":2,"fail_at":1}` and advance once. To cancel a queued or running job, POST /jobs/{id}/cancel.
+
+A stale step or a transition after completion returns 409. Refresh the status before resuming. Each job takes 1–100 steps. The database stores up to 500 jobs, including terminal records. A full queue returns 429. DELETE /jobs/{id} explicitly removes a finished job. The local file is trainerbot.sqlite3. A disposable container loses this file on removal unless you provide persistent storage.
+
 ## Optional ML dependencies
 
 The local service does not require ML frameworks. Install the optional `ml` extra only when an implemented training workflow needs it and the appropriate hardware/runtime is available:
@@ -36,13 +48,13 @@ make test
 make lint
 ```
 
-The test suite validates the health endpoint in process and does not download models or make network calls.
+The test suite checks health, checkpoint recovery, bounded storage, invalid inputs and concurrent requests in process and does not download models or make network calls.
 
 ## Container run
 
 ```bash
 docker build -f docker/Dockerfile -t trainerbot:local .
-docker run --rm -p 8000:8000 trainerbot:local
+docker run --rm -p 127.0.0.1:8000:8000 trainerbot:local
 ```
 
 ## Scope
