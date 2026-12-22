@@ -1,5 +1,7 @@
 # TrainerBot
 
+[Start locally](#local-quick-start) · [Try a synthetic job](#try-a-synthetic-job) · [Check the results](#validation)
+
 TrainerBot runs a local synthetic job lifecycle. It stores progress in SQLite and calculates a sum of squares one step at a time. It does not train models, contact providers, launch subprocesses or accept external data.
 
 ## Local quick start
