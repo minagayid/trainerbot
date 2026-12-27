@@ -4,6 +4,10 @@
 
 TrainerBot runs a local synthetic job lifecycle. It stores progress in SQLite and calculates a sum of squares one step at a time. It does not train models, contact providers, launch subprocesses or accept external data.
 
+![TrainerBot quick reference showing how to resume a two-step job](docs/previews/quick-reference.jpg)
+
+*Quick reference · Save [the interactive guide](docs/previews/guide.html) and open it locally to copy the example. Follow the setup steps below first.*
+
 ## Test persistence with two numbers
 
 ```mermaid
