@@ -4,6 +4,18 @@
 
 TrainerBot runs a local synthetic job lifecycle. It stores progress in SQLite and calculates a sum of squares one step at a time. It does not train models, contact providers, launch subprocesses or accept external data.
 
+## Test persistence with two numbers
+
+```mermaid
+flowchart LR
+    A["Two steps"] --> B["First square"] --> C["Restart and resume"]
+    C --> D["Total of 5"]
+    style A fill:#16324f,stroke:#16324f,color:#fff
+    style C fill:#d1fae5,stroke:#0f766e,color:#134e4a
+```
+
+Submit a two-step job and restart the service after step one. The saved count should still be `1`. Advance once more and check that the result equals 1² + 2² = **5**.
+
 ## Local quick start
 
 TrainerBot requires **Python 3.10 or later**. From a fresh clone, create and activate a virtual environment, then install the project and its development dependencies.
